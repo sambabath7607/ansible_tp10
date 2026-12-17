@@ -25,7 +25,7 @@
     - name: creation de fichier de nconf 
       ansible.builtin.copy:
         dest: /etc/mboa/app.conf 
-        content: "port={{ port_app }}\n"
+        content: "port={{ app_port }}\n"
 #  - name: creation de fichier app.conf 
 #    ansible.builtin.template:
 #    src: templates/app.conf.j2
