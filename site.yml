@@ -1,0 +1,50 @@
+
+- name: le premiere playbook
+  hosts: all     
+  become: true 
+
+  tasks:
+
+
+    - name:  intaltion de htop sur les serveurs web1 web2 et db1
+      ansible.builtin.apt:
+        name: htop 
+        state: present 
+        update_cache: true
+        cache_valid_time: 3600
+
+
+    - name:  Creation dun dossier ds les VM web1 web2      db1  
+      ansible.builtin.file:  
+        path: /opt/mboa/
+        state: directory
+    - name: cration du dossier /etc/mboa 
+      ansible.builtin.file:
+        path: /etc/mboa
+        state: directory 
+    - name: creation de fichier de nconf 
+      ansible.builtin.copy:
+        dest: /etc/mboa/app.conf 
+        content: "port={{ port_app }}\n"
+#  - name: creation de fichier app.conf 
+#    ansible.builtin.template:
+#    src: templates/app.conf.j2
+#    dest: /etc/mboa/app.conf
+
+
+
+
+- name: Page d'accueil des serveurs web
+  hosts: web
+  become: true
+  tasks:
+    - name: Créer le dossier du site
+      ansible.builtin.file:
+        path: /var/www/mboa
+        state: directory
+
+    - name: Copier la page d'accueil
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/mboa/index.html
+

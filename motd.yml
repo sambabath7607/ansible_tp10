@@ -1,0 +1,10 @@
+# Le message d'accueil des trois machines (OPS-1005).
+# Il marche... Lance-le deux fois, puis regarde /etc/motd sur une machine.
+- name: Le message d'accueil
+  hosts: all
+  become: true
+  tasks:
+    - name: Ajouter le message de bienvenue
+      ansible.builtin.copy:
+        dest: /etc/motd
+        content: "Bienvenue sur {{ inventory_hostname }}, une machine de Mboa Market" 
